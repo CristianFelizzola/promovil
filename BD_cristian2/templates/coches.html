@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+<a href="{{ url_for('agregar_coche') }}" class="btn btn-primary mb-3">Agregar Coche</a>
+<table class="table table-bordered">
+  <tr>
+    <th>Matrícula</th>
+    <th>Marca</th>
+    <th>Modelo</th>
+    <th>Color</th>
+    <th>Precio</th>
+    <th>Cliente</th>
+    <th>Acciones</th>
+  </tr>
+  {% for coche in coches %}
+  <tr>
+    <td>{{ coche.matricula }}</td>
+    <td>{{ coche.marca }}</td>
+    <td>{{ coche.modelo }}</td>
+    <td>{{ coche.color }}</td>
+    <td>{{ coche.precio }}</td>
+    <td>{{ coche.nif_cliente }}</td>
+    <td>
+
+      <a href="{{ url_for('editar_coche', id=coche.matricula) }}" class="btn btn-sm btn-warning">Editar</a>
+
+
+      <form method="post" action="{{ url_for('eliminar_coche', id=coche.matricula) }}" style="display:inline;">
+        <button class="btn btn-sm btn-danger" onclick="return confirm('¿Eliminar coche?')">Eliminar</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

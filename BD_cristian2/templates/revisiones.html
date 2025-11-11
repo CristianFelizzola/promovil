@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<a href="{{ url_for('agregar_revision') }}" class="btn btn-primary mb-3">Agregar Revisión</a>
+<table class="table table-bordered">
+  <tr>
+    <th>Código</th>
+    <th>Matrícula</th>
+    <th>Filtro</th>
+    <th>Aceite</th>
+    <th>Frenos</th>
+    <th>Acciones</th>
+  </tr>
+  {% for r in revisiones %}
+  <tr>
+    <td>{{ r.codigo }}</td>
+    <td>{{ r.matricula_coche }}</td>
+    <td>{{ 'Sí' if r.filtro else 'No' }}</td>
+    <td>{{ 'Sí' if r.aceite else 'No' }}</td>
+    <td>{{ 'Sí' if r.frenos else 'No' }}</td>
+    <td>
+   
+      <a href="{{ url_for('editar_revision', id=r.codigo) }}" class="btn btn-sm btn-warning">Editar</a>
+
+
+      <form method="post" action="{{ url_for('eliminar_revision', id=r.codigo) }}" style="display:inline;">
+        <button class="btn btn-sm btn-danger" onclick="return confirm('¿Eliminar revisión?')">Eliminar</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

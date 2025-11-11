@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <title>Agregar registro</title>
+  </head>
+  <body>
+    <h1>Agregar Registro</h1>
+    <form action="{{ url_for('agregar_registro') }}" method="post">
+      <label for="nombre_cliente">Nombre cliente:</label><br>
+      <input type="text" id="nombre_cliente" name="nombre_cliente" required><br><br>
+
+      <label for="detalle">Detalle:</label><br>
+      <textarea id="detalle" name="detalle" rows="4" cols="50"></textarea><br><br>
+
+      <button type="submit">Guardar</button>
+      <a href="{{ url_for('lista_revisiones') }}">Volver</a>
+    </form>
+  </body>
+</html>

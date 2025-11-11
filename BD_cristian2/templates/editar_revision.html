@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Editar Revisión</h2>
+<form method="post">
+  <select name="matricula_coche" class="form-control mb-2" required>
+    {% for c in coches %}
+      <option value="{{ c.matricula }}" {% if c.matricula == revision.matricula_coche %}selected{% endif %}>
+        {{ c.matricula }}
+      </option>
+    {% endfor %}
+  </select>
+  <label><input type="checkbox" name="filtro" {% if revision.filtro %}checked{% endif %}> Filtro</label><br>
+  <label><input type="checkbox" name="aceite" {% if revision.aceite %}checked{% endif %}> Aceite</label><br>
+  <label><input type="checkbox" name="frenos" {% if revision.frenos %}checked{% endif %}> Frenos</label><br>
+  <button class="btn btn-primary mt-2">Actualizar</button>
+</form>
+{% endblock %}
+

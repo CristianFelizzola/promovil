@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Agregar Revisión</h2>
+<form method="post">
+  <select name="matricula_coche" class="form-control mb-2" required>
+    <option value="">Seleccione Matrícula</option>
+    {% for c in coches %}
+      <option value="{{ c.matricula }}">{{ c.matricula }}</option>
+    {% endfor %}
+  </select>
+  <label><input type="checkbox" name="filtro"> Filtro</label><br>
+  <label><input type="checkbox" name="aceite"> Aceite</label><br>
+  <label><input type="checkbox" name="frenos"> Frenos</label><br>
+  <button class="btn btn-success mt-2">Guardar</button>
+</form>
+{% endblock %}
